@@ -18,6 +18,14 @@
                 "isDefault": true
             },
             "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "cmake-build-dartt_flash-linux",
+            "type": "shell",
+            "command": "cmake -S ${workspaceFolder} -B ${workspaceFolder}/build -DCMAKE_BUILD_TYPE=Debug && cmake --build ${workspaceFolder}/build --target dartt_flash",
+            "problemMatcher": [
+                "$gcc"
+            ]
         }
     ]
 }

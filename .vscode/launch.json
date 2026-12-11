@@ -2,11 +2,37 @@
     "version": "0.2.0",
     "configurations": [
         {
+            "name": "Debug dartt_flash (gdb, Linux)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/dartt_flash",
+            "args": [
+                "0",
+                "build/doomba-bdc-firmware.bin"
+            ],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "cmake-build-dartt_flash-linux"
+        },
+        {
             "name": "Debug dartt_flash (MSVC)",
             "type": "cppvsdbg",
             "request": "launch",
             "program": "${workspaceFolder}/build/Debug/dartt_flash.exe",
-            "args": ["255", "--start"],
+            "args": [
+                "255",
+                "--start"
+            ],
             "stopAtEntry": false,
             "cwd": "${workspaceFolder}",
             "environment": [],
