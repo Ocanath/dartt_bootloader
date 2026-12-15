@@ -56,11 +56,11 @@ void dartt_bl_init(dartt_bl_t * pbl)
 	pbl->action_status = DARTT_BL_INITIALIZED;
 }
 
-
+uint32_t gl_comms_rc = 0;
 /** @brief Main event handler. See dartt_bl.h for full documentation. */
 void dartt_bl_event_handler(dartt_bl_t * pbl)
 {
-	dartt_bl_handle_comms(pbl);	//update pbl struct from comm interfaces
+	gl_comms_rc = dartt_bl_handle_comms(pbl);	//update pbl struct from comm interfaces
 
 	if(pbl->action_flag != NO_ACTION)
 	{

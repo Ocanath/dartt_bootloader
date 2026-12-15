@@ -1,4 +1,6 @@
 #include "callbacks.h"
+#include <chrono>
+#include <thread>
 
 /*
 TODO: move the callbacks fully into this scope, hiding it from other TU's
@@ -30,6 +32,7 @@ int _tx_blocking_callback(unsigned char addr, dartt_buffer_t * b, void * user_co
 	}
 
 	rc = pser->write(cb.buf, (int)cb.length);
+	// std::this_thread::sleep_for(std::chrono::microseconds(500)); // DEBUG: minimal post-write delay
 	if(rc == (int)cb.length)
 	{
 		return DARTT_PROTOCOL_SUCCESS;
