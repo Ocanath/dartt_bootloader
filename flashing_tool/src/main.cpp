@@ -22,7 +22,8 @@ int main(int argc, char** argv)
 	{
 		ser.autoconnect(args.baudrate);
 	}
-
+	ser.register_callback(&_rx_valid_callback, NULL);
+	
 	DarttFlasher flasher(args.dartt_address, &ser);
 	flasher.init();
 	uint32_t crc32 = 0;	//for verification

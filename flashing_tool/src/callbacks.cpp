@@ -1,9 +1,38 @@
 #include "callbacks.h"
+#include "dartt.h"
 
 /*
 TODO: move the callbacks fully into this scope, hiding it from other TU's
 This means hiding sizes, dynamically allocating the tx and rx buffers, a destructor
 */
+
+
+bool _rx_valid_callback(bytestream_t * stream, void * context)
+{
+	cobs_buf_t decode_buf = {
+		.buf = stream->buf,
+		.size = stream->size,
+		.length = stream->len,
+		.encoded_state = COBS_ENCODED
+	};
+	int rc = cobs_decode(&decode_buf, &decode_buf);
+	if(rc != 0)
+	{
+		return false;
+	}
+	dartt_buffer_t db = {
+		.buf = decode_buf.buf,
+		.size = decode_buf.size,
+		.len = decode_buf.length
+	};
+	rc = validate_crc(&db);
+	cobs_encode_single_buffer(&decode_buf);
+	if(rc != 0)
+	{
+		return false;
+	}
+	return true;
+}
 
 
 int _tx_blocking_callback(unsigned char addr, dartt_buffer_t * b, void * user_context, uint32_t timeout)
@@ -60,7 +89,7 @@ int _rx_blocking_callback(dartt_buffer_t * buf, void * user_context, uint32_t ti
 	};
 
 	int rc;
-	rc = pser->read_until_delimiter(cb_enc.buf, cb_enc.size, 0, timeout);
+	rc = pser->read_until_valid(cb_enc.buf, cb_enc.size, 0, timeout);
 
 	if (rc >= 0)
 	{

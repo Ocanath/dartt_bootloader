@@ -11,5 +11,6 @@
 
 int _tx_blocking_callback(unsigned char addr, dartt_buffer_t * b, void * user_context, uint32_t timeout);
 int _rx_blocking_callback(dartt_buffer_t * buf, void * user_context, uint32_t timeout);
+bool _rx_valid_callback(bytestream_t * stream, void * context);
 
 #endif
