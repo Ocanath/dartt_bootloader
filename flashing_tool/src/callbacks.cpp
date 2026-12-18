@@ -81,7 +81,7 @@ int _rx_blocking_callback(dartt_buffer_t * buf, void * user_context, uint32_t ti
 		.size = buf->size,
 		.length = 0
 	};
-	rc = cobs_decode_double_buffer(&cb_enc, &cb_dec);
+	rc = cobs_decode(&cb_enc, &cb_dec);
 	buf->len = cb_dec.length;	//critical - we are aliasing this read buffer in sync, but must update the length to the cobs decoded value
 
 	if (rc != COBS_SUCCESS)
